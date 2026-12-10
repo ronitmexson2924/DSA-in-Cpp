@@ -23,3 +23,33 @@ Rather than jumping straight to the final code, the focus is on working through 
 - **Depth over volume:** Fewer questions, explored thoroughly.
 - **Thinking over memorizing:** Focus on *why* an approach works, not just *what* the code looks like.
 - **Comfort with the unfamiliar:** Train how to navigate unpredictable problems with clarity.
+
+## Repository Structure
+
+Problems are grouped by underlying problem-solving pattern. Each solved problem lives in its own directory structured to trace the full thinking progression:
+
+```text
+<Pattern>/
+└── <Problem-Name>/
+    ├── README.md        # Breakdown, intuition, trade-offs, and key takeaways
+    ├── brute-force.cpp  # First-principles baseline + local assertions
+    ├── <pattern>.cpp    # Pattern-driven intermediate approach (when applicable)
+    └── optimal.cpp      # Optimal solution + local assertions
+```
+
+Every `.cpp` file uses standard **C++17**, compiles standalone with `-Wall -Wextra -Werror`, and includes self-contained test assertions covering edge cases.
+
+## Solved Problems
+
+| Pattern | Problem | Approaches Covered | Best Time / Space | Walkthrough |
+| --- | --- | --- | --- | --- |
+| Two-Pointer / Hash Map | [Two Sum (LeetCode #1)](https://leetcode.com/problems/two-sum/) | Brute Force, Sorting + Two Pointers, Single-Pass Hash Map | `O(n)` / `O(n)` | [Notes & Code](./Two-Pointer/2-Sum/README.md) |
+| Two-Pointer | [Remove Duplicates from Sorted Array (LeetCode #26)](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | In-Place Shifting (Brute Force), Read/Write Two Pointers | `O(n)` / `O(1)` | [Notes & Code](./Two-Pointer/remove-duplicates/README.md) |
+
+## Running a Solution Locally
+
+Navigate into any problem folder and compile any approach directly with a C++17 compiler:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Werror optimal.cpp -o optimal && ./optimal
+```
